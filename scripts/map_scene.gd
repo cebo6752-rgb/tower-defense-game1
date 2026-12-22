@@ -101,6 +101,7 @@ func _build_hud() -> void:
 
 	var note := Label.new()
 	note.text = "HARİTA ÖNİZLEMESİ"
+	note.visible = get_viewport_rect().size.x > 560.0
 	note.add_theme_color_override("font_color", Color(0.55, 0.85, 0.77))
 	note.add_theme_font_size_override("font_size", 11)
 	row.add_child(note)
