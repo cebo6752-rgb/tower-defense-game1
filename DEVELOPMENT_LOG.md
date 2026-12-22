@@ -29,3 +29,27 @@
 2. Harita önizlemelerine ilk kule yerleştirme etkileşimini ekle.
 3. Basit bir düşman yolu ve ilk dalgayı oluştur.
 4. Windows ve Android dışa aktarma ayarlarını hazırla.
+
+## 2026-12-22 — devam kontrolü
+
+### İncelenen mevcut dosyalar
+- `project.godot`, `scripts/main_menu.gd`, `scripts/map_scene.gd`
+- `scenes/main_menu.tscn`, `scenes/maps/map_01.tscn`, `scenes/maps/map_02.tscn`
+- `README.md` ve bu geliştirme günlüğü
+
+### Yapılan düzeltme
+- Ana menü panelinin minimum genişliği dar telefon ekranlarında taşma riskini azaltacak şekilde 280 px'den 220 px'e indirildi; geniş ekran üst sınırı korundu.
+- Mevcut sahneler ve script yolları birbiriyle eşleşiyor. İki harita aynı çizim scriptini farklı `map_index` değerleriyle kullanıyor; bu, gereksiz kopya kodu önlüyor.
+
+### Kontroller ve sınırlar
+- GitHub'daki tüm belirtilen dosyalar okundu; ana sahne ve iki harita sahnesinin script referansları kontrol edildi.
+- Bu çalışma ortamında Godot/Godot 4 çalıştırılabilir dosyası bulunmadığından motor içi GDScript parse, sahne çalıştırma veya export testi yapılamadı.
+- Windows ve Android gerçek cihaz testi yapılmadı.
+- Mevcut haritalar çizim tabanlı önizlemedir; kule yerleştirme, düşman dalgaları ve oyun döngüsü henüz uygulanmış değildir.
+- Dar ekran genişliği için statik düzeltme yapıldı; farklı ekran oranlarında gerçek görünüm doğrulaması Godot editöründe yapılmalıdır.
+
+### Sonraki çalışma
+1. Godot 4 editöründe projeyi açıp parse ve sahne başlatma testlerini çalıştır.
+2. Menü ve harita HUD düzenini dar telefon ekranlarında doğrula.
+3. Harita üstüne kule seçme/yerleştirme etkileşiminin ilk çalışan sürümünü ekle.
+4. Ardından yol üzerinde basit düşman hareketi ve ilk dalgayı kur.
