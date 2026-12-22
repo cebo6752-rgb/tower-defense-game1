@@ -8,7 +8,7 @@
 - Kule savunma oyunu için yatay ekran yönü ayarlandı.
 - Açılış sahnesi ve dinamik ana menü oluşturuldu.
 - Oyna / Haritalar, Ayarlar ve Geri akışları eklendi.
-- Dar ekranlarda menü paneli genişliği ve harita üst çubuğu uyumu iyileştirildi.
+- Dar ekranlarda menü paneli genişliği, kısa mobil ekranlarda dikey boşluklar ve harita üst çubuğu uyumu iyileştirildi.
 - Yeşil Vadi ve Kıyı Geçidi olmak üzere iki farklı yol düzeni ve kule yerleşim alanları içeren harita önizlemeleri eklendi.
 - README dosyası güncellendi.
 
