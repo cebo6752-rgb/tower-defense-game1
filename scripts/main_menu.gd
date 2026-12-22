@@ -37,7 +37,8 @@ func _clear_page() -> void:
 		child.queue_free()
 
 func _make_panel() -> VBoxContainer:
-	is_compact = get_viewport_rect().size.x < 520.0
+	var viewport_size := get_viewport_rect().size
+	is_compact = viewport_size.x < 520.0 or viewport_size.y < 560.0
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	page.add_child(center)
@@ -52,8 +53,8 @@ func _make_panel() -> VBoxContainer:
 	style.set_corner_radius_all(22)
 	style.content_margin_left = 30
 	style.content_margin_right = 30
-	style.content_margin_top = 28
-	style.content_margin_bottom = 28
+	style.content_margin_top = 18 if is_compact else 28
+	style.content_margin_bottom = 18 if is_compact else 28
 	panel.add_theme_stylebox_override("panel", style)
 	center.add_child(panel)
 
@@ -62,7 +63,7 @@ func _make_panel() -> VBoxContainer:
 	margin.add_theme_constant_override("margin_right", 4)
 	panel.add_child(margin)
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 13)
+	column.add_theme_constant_override("separation", 8 if is_compact else 13)
 	margin.add_child(column)
 	return column
 
@@ -92,7 +93,7 @@ func _heading(column: VBoxContainer, title: String, subtitle: String) -> void:
 func _make_button(caption: String, primary: bool, action: Callable) -> Button:
 	var button := Button.new()
 	button.text = caption
-	button.custom_minimum_size = Vector2(0, 52)
+	button.custom_minimum_size = Vector2(0, 44 if is_compact else 52)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.add_theme_font_size_override("font_size", 16)
 	button.focus_mode = Control.FOCUS_ALL
@@ -119,11 +120,11 @@ func _show_home() -> void:
 	_clear_page()
 	var column := _make_panel()
 	_heading(column, "Savunma başlıyor.", "Stratejini kur. Haritanı seç. Üssünü koru.")
-	_add_spacer(column, 10)
+	_add_spacer(column, 4 if is_compact else 10)
 	column.add_child(_make_button("OYNA", true, _show_maps))
 	column.add_child(_make_button("HARİTALAR", false, _show_maps))
 	column.add_child(_make_button("AYARLAR", false, _show_settings))
-	_add_spacer(column, 6)
+	_add_spacer(column, 3 if is_compact else 6)
 	var footer := Label.new()
 	footer.text = "HAFİF 2D  •  PC + ANDROID"
 	footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
