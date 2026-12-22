@@ -37,12 +37,13 @@ func _clear_page() -> void:
 		child.queue_free()
 
 func _make_panel() -> VBoxContainer:
+	is_compact = get_viewport_rect().size.x < 520.0
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	page.add_child(center)
 
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(360, 0)
+	panel.custom_minimum_size = Vector2(minf(420.0, maxf(280.0, get_viewport_rect().size.x - 40.0)), 0)
 	panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var style := StyleBoxFlat.new()
 	style.bg_color = PANEL
